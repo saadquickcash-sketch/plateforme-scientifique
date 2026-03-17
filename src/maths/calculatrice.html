@@ -1,0 +1,144 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculatrice | SAAD BENNIS</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@200;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+    <header class="global-header-box">
+        <div class="header-content">
+            <img src="../../fes city logo.png" alt="Logo" class="school-logo">
+            <span class="school-name">École Fès City</span>
+            <h1>SAAD <span class="text-accent">BENNIS</span></h1>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <a href="../../index.html" class="main-nav-btn btn-home">🏠 Accueil</a>
+        <a href="calculatrice.html" class="main-nav-btn active">Mathématiques Expert</a>
+        <a href="../physique/physique.html" class="main-nav-btn">Labo Physique-Chimie</a>
+    </nav>
+
+    <nav class="sub-nav">
+        <a href="calculatrice.html" class="sub-nav-btn active">Calculatrice</a>
+        <a href="simulation-droite.html" class="sub-nav-btn">Plan OIJ</a>
+        <a href="arithmetique.html" class="sub-nav-btn">Algèbre & Équations</a>
+        <a href="chronometre.html" class="sub-nav-btn">Chronomètre</a>
+    </nav>
+
+    <main class="main-content" style="max-width: 1000px; margin: 0 auto;">
+        
+        <div class="calc-layout">
+            <div class="calculator-container">
+                <div class="tabs-container">
+                    <button class="tab-btn active" id="mode-std">Standard</button>
+                    <button class="tab-btn" id="mode-sci">Scientifique</button>
+                </div>
+                
+                <input type="text" id="calc-display" class="calc-display" value="0" readonly>
+                
+                <div class="calc-keys grid-std active" id="grid-std">
+                    <button class="calc-btn text-orange">%</button>
+                    <button class="calc-btn text-orange">CE</button>
+                    <button class="calc-btn text-orange">C</button>
+                    <button class="calc-btn text-orange">⌫</button>
+
+                    <button class="calc-btn text-orange">1/x</button>
+                    <button class="calc-btn text-orange">x²</button>
+                    <button class="calc-btn text-orange">²√x</button>
+                    <button class="calc-btn text-orange">÷</button>
+
+                    <button class="calc-btn">7</button>
+                    <button class="calc-btn">8</button>
+                    <button class="calc-btn">9</button>
+                    <button class="calc-btn text-orange">×</button>
+
+                    <button class="calc-btn">4</button>
+                    <button class="calc-btn">5</button>
+                    <button class="calc-btn">6</button>
+                    <button class="calc-btn text-orange">-</button>
+
+                    <button class="calc-btn">1</button>
+                    <button class="calc-btn">2</button>
+                    <button class="calc-btn">3</button>
+                    <button class="calc-btn bg-orange">+</button>
+
+                    <button class="calc-btn">+/-</button>
+                    <button class="calc-btn">0</button>
+                    <button class="calc-btn">,</button>
+                    <button class="calc-btn bg-orange">=</button>
+                </div>
+
+                <div class="calc-keys grid-sci" id="grid-sci">
+                    <button class="calc-btn bg-orange" id="btn-deg-rad">DEG</button>
+                    <button class="calc-btn sci-func">sin</button>
+                    <button class="calc-btn sci-func">cos</button>
+                    <button class="calc-btn sci-func">tan</button>
+                    <button class="calc-btn sci-func">asin</button>
+
+                    <button class="calc-btn sci-func">acos</button>
+                    <button class="calc-btn sci-func">atan</button>
+                    <button class="calc-btn sci-func">sinh</button>
+                    <button class="calc-btn sci-func">cosh</button>
+                    <button class="calc-btn sci-func">tanh</button>
+
+                    <button class="calc-btn sci-func">x²</button>
+                    <button class="calc-btn sci-func">π</button>
+                    <button class="calc-btn sci-func">e</button>
+                    <button class="calc-btn text-orange">C</button>
+                    <button class="calc-btn text-orange">⌫</button>
+
+                    <button class="calc-btn sci-func">x³</button>
+                    <button class="calc-btn text-orange">1/x</button>
+                    <button class="calc-btn sci-func">|x|</button>
+                    <button class="calc-btn sci-func">exp</button>
+                    <button class="calc-btn text-orange">mod</button>
+
+                    <button class="calc-btn text-orange">²√x</button>
+                    <button class="calc-btn text-orange">(</button>
+                    <button class="calc-btn text-orange">)</button>
+                    <button class="calc-btn text-orange">n!</button>
+                    <button class="calc-btn text-orange">÷</button>
+
+                    <button class="calc-btn text-orange">%</button>
+                    <button class="calc-btn">7</button>
+                    <button class="calc-btn">8</button>
+                    <button class="calc-btn">9</button>
+                    <button class="calc-btn text-orange">×</button>
+
+                    <button class="calc-btn text-orange">CE</button>
+                    <button class="calc-btn">4</button>
+                    <button class="calc-btn">5</button>
+                    <button class="calc-btn">6</button>
+                    <button class="calc-btn text-orange">-</button>
+
+                    <button class="calc-btn sci-func">log</button>
+                    <button class="calc-btn">1</button>
+                    <button class="calc-btn">2</button>
+                    <button class="calc-btn">3</button>
+                    <button class="calc-btn bg-orange">+</button>
+
+                    <button class="calc-btn sci-func">ln</button>
+                    <button class="calc-btn">+/-</button>
+                    <button class="calc-btn">0</button>
+                    <button class="calc-btn">,</button>
+                    <button class="calc-btn bg-orange">=</button>
+                </div>
+            </div>
+
+            <div class="history-container">
+                <h3>Historique</h3>
+                <div class="history-list" id="history-list"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="calculatrice.js"></script>
+</body>
+</html>

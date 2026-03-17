@@ -1,0 +1,72 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronomètre & Minuteur | SAAD BENNIS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@200;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <header class="global-header-box">
+        <div class="header-content">
+            <img src="../../fes city logo.png" alt="Logo" class="school-logo">
+            <span class="school-name">École Fès City</span>
+            <h1>SAAD <span class="text-accent">BENNIS</span></h1>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <a href="../../index.html" class="main-nav-btn btn-home">🏠 Accueil</a>
+        <a href="calculatrice.html" class="main-nav-btn active">Mathématiques Expert</a>
+        <a href="../physique/physique.html" class="main-nav-btn">Labo Physique-Chimie</a>
+    </nav>
+
+    <nav class="sub-nav">
+        <a href="calculatrice.html" class="sub-nav-btn">Calculatrice</a>
+        <a href="simulation-droite.html" class="sub-nav-btn">Plan OIJ</a>
+        <a href="arithmetique.html" class="sub-nav-btn">Algèbre & Équations</a>
+        <a href="chronometre.html" class="sub-nav-btn active">Chronomètre</a>
+    </nav>
+
+    <main class="main-content" style="max-width: 1000px; margin: 0 auto;">
+        <div class="time-layout">
+            <div class="time-panel">
+                <div class="time-header">Chronomètre</div>
+                <div class="digital-display" id="chrono-display">00:00:00<span class="ms">.00</span></div>
+                <div class="btn-group">
+                    <button class="btn-time primary" id="btn-chrono-start">Démarrer</button>
+                    <button class="btn-time" id="btn-chrono-lap" style="display: none;">Tour</button>
+                    <button class="btn-time" id="btn-chrono-reset">Réinitialiser</button>
+                </div>
+                <div id="laps-list" style="margin-top: 20px; width: 100%; max-height: 150px; overflow-y: auto;"></div>
+            </div>
+
+            <div class="time-panel" id="timer-panel">
+                <div class="time-header">Minuteur</div>
+                <div class="timer-circle-wrapper">
+                    <svg class="progress-ring" width="280" height="280" viewBox="0 0 280 280">
+                        <circle class="progress-ring__circle-bg" r="135" cx="140" cy="140"></circle>
+                        <circle id="timer-ring" class="progress-ring__circle" r="135" cx="140" cy="140"></circle>
+                    </svg>
+                    <div class="timer-inner-content">
+                        <div class="timer-value" id="timer-display">00:00</div>
+                        <div class="timer-setup" id="timer-setup" style="display: flex;">
+                            <input type="number" id="t-hours" class="time-input" min="0" max="99" value="00">
+                            <span class="time-separator">:</span>
+                            <input type="number" id="t-minutes" class="time-input" min="0" max="59" value="05">
+                            <span class="time-separator">:</span>
+                            <input type="number" id="t-seconds" class="time-input" min="0" max="59" value="00">
+                        </div>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn-time primary" id="btn-timer-start">Démarrer</button>
+                    <button class="btn-time" id="btn-timer-reset">Annuler</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="chronometre.js"></script>
+</body>
+</html>

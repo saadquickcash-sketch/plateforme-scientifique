@@ -1,0 +1,138 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algèbre & Équations | SAAD BENNIS</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@200;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/style.css">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+
+    <style>
+        .section-title { color: #fff; border-bottom: 1px solid #2a2a2a; padding-bottom: 10px; margin: 40px 0 20px 0; font-size: 1.5rem; font-weight: 300; letter-spacing: 1px; }
+        .section-title span { color: #f97316; font-weight: 600; }
+        
+        .grid-layout { display: grid; grid-template-columns: 1fr; gap: 20px; width: 100%; }
+        @media(min-width: 900px) { .grid-layout { grid-template-columns: 1fr 1fr; } }
+        .full-width { grid-column: 1 / -1; }
+
+        .tool-box { background: #111111; border: 1px solid #2a2a2a; border-radius: 12px; padding: 25px; display: flex; flex-direction: column; }
+        .tool-header { color: #f97316; margin-bottom: 20px; font-size: 1.1rem; font-weight: 600; text-align: center; letter-spacing: 1px; text-transform: uppercase;}
+        
+        .math-row { display: flex; align-items: center; justify-content: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 16px; margin-bottom: 15px; flex-wrap: wrap;}
+        .coef-in { width: 65px; background: #000; color: white; border: 1px solid #333; padding: 10px; border-radius: 8px; text-align: center; outline: none; font-size: 16px; transition: 0.2s;}
+        .coef-in:focus { border-color: #f97316; box-shadow: 0 0 10px rgba(249, 115, 22, 0.15); }
+        .coef-in::placeholder { color: #555; }
+
+        .sys-row { display: flex; gap: 10px; margin-bottom: 10px; justify-content: center; align-items: center; font-family: 'JetBrains Mono', monospace; }
+        
+        .result-box { background: #000; border: 1px solid #2a2a2a; border-left: 3px solid #f97316; border-radius: 8px; padding: 20px; margin-top: auto; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 2; min-height: 80px; word-wrap: break-word;}
+        .success-text { color: #10b981; font-weight: bold; }
+        .error-text { color: #ef4444; }
+        .highlight { color: #f97316; }
+        
+        .btn-calc { background: transparent; color: #fff; border: 1px solid #333; padding: 12px; border-radius: 8px; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; transition: 0.2s; width: 100%; margin-top: 10px; margin-bottom: 15px;}
+        .btn-calc:hover { background: rgba(249, 115, 22, 0.1); border-color: #f97316; color: #f97316; }
+    </style>
+</head>
+<body>
+
+    <header class="global-header-box">
+        <div class="header-content">
+            <img src="../../fes city logo.png" alt="Logo" class="school-logo">
+            <span class="school-name">École Fès City</span>
+            <h1>SAAD <span class="text-accent">BENNIS</span></h1>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <a href="../../index.html" class="main-nav-btn btn-home">🏠 Accueil</a>
+        <a href="calculatrice.html" class="main-nav-btn active">Mathématiques Expert</a>
+        <a href="../physique/physique.html" class="main-nav-btn">Labo Physique-Chimie</a>
+    </nav>
+
+    <nav class="sub-nav">
+        <a href="calculatrice.html" class="sub-nav-btn">Calculatrice</a>
+        <a href="simulation-droite.html" class="sub-nav-btn">Plan OIJ</a>
+        <a href="arithmetique.html" class="sub-nav-btn active">Algèbre & Équations</a>
+        <a href="chronometre.html" class="sub-nav-btn">Chronomètre</a>
+    </nav>
+
+    <main class="main-content" style="max-width: 1000px; margin: 0 auto;">
+        
+        <h2 class="section-title">1. Algèbre : <span>Équations & Systèmes</span></h2>
+        <div class="grid-layout">
+            <div class="tool-box">
+                <div class="tool-header">Équation du 2nd Degré (ax² + bx + c = 0)</div>
+                <div class="math-row">
+                    <input type="number" id="q-a" class="coef-in" placeholder="a"> x² + 
+                    <input type="number" id="q-b" class="coef-in" placeholder="b"> x + 
+                    <input type="number" id="q-c" class="coef-in" placeholder="c"> = 0
+                </div>
+                <button class="btn-calc" onclick="solveQuad()">Calculer (Δ et Racines)</button>
+                <div id="res-quad" class="result-box"><span style="color: #777;">Démonstration détaillée ici.</span></div>
+            </div>
+
+            <div class="tool-box">
+                <div class="tool-header">Système Linéaire 2x2 (Déterminants)</div>
+                <div class="sys-row">
+                    <input type="number" id="s1a" class="coef-in" placeholder="a"> x + 
+                    <input type="number" id="s1b" class="coef-in" placeholder="b"> y = 
+                    <input type="number" id="s1c" class="coef-in" placeholder="c">
+                </div>
+                <div class="sys-row">
+                    <input type="number" id="s2a" class="coef-in" placeholder="a'"> x + 
+                    <input type="number" id="s2b" class="coef-in" placeholder="b'"> y = 
+                    <input type="number" id="s2c" class="coef-in" placeholder="c'">
+                </div>
+                <button class="btn-calc" onclick="solveSystem()">Résoudre (Méthode de Cramer)</button>
+                <div id="res-sys" class="result-box"><span style="color: #777;">Résultat et détails ici.</span></div>
+            </div>
+        </div>
+
+        <h2 class="section-title">2. Arithmétique dans <span>ℕ</span></h2>
+        <div class="grid-layout">
+            <div class="tool-box">
+                <div class="tool-header">Test de Primalité</div>
+                <div class="math-row">
+                    N = <input type="number" id="prim-in" class="coef-in" style="width: 150px;" placeholder="Ex: 97">
+                </div>
+                <button class="btn-calc" onclick="checkPrimality()">Vérifier</button>
+                <div id="res-prim" class="result-box"><span style="color: #777;">Démonstration de divisibilité.</span></div>
+            </div>
+
+            <div class="tool-box">
+                <div class="tool-header">Décomposition en Facteurs Premiers</div>
+                <div class="math-row">
+                    N = <input type="number" id="decomp-in" class="coef-in" style="width: 150px;" placeholder="Ex: 360">
+                </div>
+                <button class="btn-calc" onclick="primeFactorization()">Décomposer</button>
+                <div id="res-decomp" class="result-box"><span style="color: #777;">Analyse arithmétique.</span></div>
+            </div>
+        </div>
+
+        <h2 class="section-title">3. Polynômes : <span>Factorisation P(x)</span></h2>
+        <div class="grid-layout" style="margin-bottom: 40px;">
+            <div class="tool-box full-width">
+                <div class="tool-header">Division euclidienne & Factorisation (Degré 2 et 3)</div>
+                <div class="math-row" style="font-size: 18px;">
+                    P(x) = 
+                    <input type="number" id="f-a" class="coef-in" placeholder="a"> x³ + 
+                    <input type="number" id="f-b" class="coef-in" placeholder="b"> x² + 
+                    <input type="number" id="f-c" class="coef-in" placeholder="c"> x + 
+                    <input type="number" id="f-d" class="coef-in" placeholder="d">
+                </div>
+                <button class="btn-calc" onclick="factorizePoly()">Lancer la Démonstration Complète</button>
+                <div id="res-factor" class="result-box" style="font-size: 15px;"><span style="color: #777;">Recherche de racines évidentes, division polynomiale et forme factorisée finale.</span></div>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="arithmetique.js"></script>
+</body>
+</html>
